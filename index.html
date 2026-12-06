@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سوبر فون بورتسودان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a busy, friendly shop counter on a Port Sudan street — bright, direct, trustworthy.
+   IDEA: the shop's illuminated sign and glass display case.
+   PICTURE: a lit display case with phones, a watch and earbuds standing on glass shelves under the sign.
+   COLOUR and TYPE: signal red dominant, white, deep ink support, sunny yellow accent; Cairo for the sign, Tajawal for text.
+   LAYOUT: sign-style header, hero with the case, shelves of products with filters, services, visit-us band, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--soft:light-dark(#f4f5f7,#1b1e24);--ink:light-dark(#16181d,#f1f2f4);--mute:light-dark(#5b606b,#a7adb8);--red:#8E1B3A;--red2:#5c1026;--yel:#FFC72C;--blue:#1D3FA8;--line:light-dark(#e4e6ea,#2b2f37);--card:light-dark(#fff,#1a1d23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 2px 0 var(--red2)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 24px Cairo,sans-serif}
+.logo b{background:#fff;color:var(--red);border-radius:10px;padding:2px 10px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700}.nav a:hover{background:var(--red2)}
+.cartbtn{background:var(--yel);color:#16181d;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.cartbtn span{background:#16181d;color:#fff;border-radius:99px;padding:0 8px;margin-inline-start:6px;font-size:14px}
+@media(max-width:600px){.nav{order:3;width:100%;justify-content:space-between}.nav a{padding:8px 6px;font-size:15px}.cartbtn{margin-inline-start:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><b>سوبر</b> فون</a>
+  <nav class="nav"><a href="#shop">المنتجات</a><a href="#services">خدماتنا</a><a href="#visit">موقعنا</a><a href="#contact">اتصل بنا</a></nav>
+  <button class="cartbtn" id="openCart" aria-label="سلة الطلب">سلة الطلب<span id="count">0</span></button>
+</div></header>
+
+<style>
+.hero{background:var(--yel);color:#141414;padding-top:clamp(24px,4vw,56px)}
+.hero h1{color:var(--red)}.hero .kicker{font:700 clamp(20px,2.4vw,26px) Cairo,sans-serif;color:var(--blue);margin:0 0 10px}
+.hero .btn.y{background:var(--red);color:#fff}.hero .btn.w{background:var(--blue);color:#fff}
+.hero .facts div{border-inline-start-color:var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900}
+.hero p{font-size:19px;max-width:34em;opacity:.95;margin:16px 0 24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:0}
+.btn.y{background:var(--yel);color:#16181d}.btn.w{background:#fff;color:var(--red)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+.facts div{border-inline-start:3px solid var(--yel);padding-inline-start:10px}
+.case{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="home"><div class="wrap">
+  <div>
+    <p class="kicker">سوبر فون لأنظمة الهاتف السيار</p>
+    <h1>كل جديد التلفونات والإكسسوارات في بورتسودان</h1>
+    <p>سوبر فون لخدمات الهاتف — أجهزة أصلية، إكسسوارات، ساعات وهدايا، وبرمجة التلفونات. اختار من المعروض واطلب مباشرة على واتساب.</p>
+    <div class="ctas"><a class="btn y" href="#shop">تصفّح المنتجات</a><a class="btn w" href="https://wa.me/249912655512">راسلنا واتساب</a></div>
+    <div class="facts"><div>جنوب الجامع الكبير<br>بورتسودان</div><div>0912655512<br>0910089439</div><div>بيع وبرمجة<br>تلفونات</div></div>
+  </div>
+  <svg class="case" viewBox="0 0 560 440" role="img" aria-label="واجهة عرض المحل فيها تلفونات وساعة وسماعات">
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6cff"/><stop offset=".55" stop-color="#7cc6ff"/><stop offset="1" stop-color="#FFC72C"/></linearGradient>
+      <linearGradient id="scr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16181d"/><stop offset="1" stop-color="#4b5160"/></linearGradient>
+      <g id="ph"><rect x="-34" y="-70" width="68" height="140" rx="13" fill="#16181d"/><rect x="-29" y="-63" width="58" height="126" rx="9" fill="url(#scr)"/><rect x="-9" y="-60" width="18" height="5" rx="2.5" fill="#16181d"/></g>
+    </defs>
+    <rect x="30" y="20" width="500" height="70" rx="14" fill="#fff"/>
+    <text x="280" y="68" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="38" fill="#8E1B3A">سوبر فون</text>
+    <circle cx="70" cy="55" r="9" fill="#1D3FA8"/><circle cx="490" cy="55" r="9" fill="#1D3FA8"/>
+    <rect x="40" y="100" width="480" height="300" rx="16" fill="#5c1026"/>
+    <rect x="52" y="112" width="456" height="276" rx="10" fill="url(#glass)" stroke="#fff" stroke-opacity=".35"/>
+    <rect x="52" y="246" width="456" height="8" fill="#fff" fill-opacity=".55"/><rect x="52" y="380" width="456" height="8" fill="#fff" fill-opacity=".55"/>
+    <use href="#ph" transform="translate(130 172) scale(.95)"/>
+    <use href="#ph" transform="translate(220 166) scale(1.05) rotate(-4)"/>
+    <g transform="translate(320 172) scale(.95)"><rect x="-34" y="-70" width="68" height="140" rx="13" fill="#e8e9ec"/><rect x="-29" y="-63" width="58" height="126" rx="9" fill="url(#scr2)"/><circle cx="0" cy="-48" r="4" fill="#e8e9ec"/></g>
+    <g transform="translate(420 200)"><rect x="-14" y="-52" width="28" height="104" rx="6" fill="#16181d"/><rect x="-30" y="-30" width="60" height="60" rx="16" fill="#16181d"/><rect x="-24" y="-24" width="48" height="48" rx="11" fill="#FFC72C"/><text x="0" y="6" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="15" fill="#16181d">12:00</text></g>
+    <g transform="translate(140 335)"><rect x="-58" y="-30" width="116" height="56" rx="28" fill="#fff"/><ellipse cx="-22" cy="-2" rx="14" ry="17" fill="#e8e9ec"/><ellipse cx="22" cy="-2" rx="14" ry="17" fill="#e8e9ec"/></g>
+    <g transform="translate(280 330)"><rect x="-46" y="-36" width="92" height="64" rx="10" fill="#FFC72C"/><rect x="-16" y="-48" width="32" height="16" rx="6" fill="none" stroke="#FFC72C" stroke-width="6"/><text x="0" y="6" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="16" fill="#5c1026">هدية</text></g>
+    <g transform="translate(410 335)"><rect x="-48" y="-22" width="62" height="40" rx="8" fill="#16181d"/><rect x="14" y="-8" width="28" height="12" rx="3" fill="#16181d"/><path d="M42 -2 q20 0 20 18" fill="none" stroke="#fff" stroke-width="4"/></g>
+  </svg>
+</div></section>
+
+<style>
+.shop h2,.sec h2{font-size:clamp(28px,3.4vw,40px)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 24px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.search{flex:1 1 220px;max-width:340px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:16px Tajawal,sans-serif;background:var(--card);color:var(--ink);margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center}
+.card .pic svg{width:58%;height:80%}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}.card .sub{color:var(--mute);font-size:15px}
+.tag{align-self:start;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--mute)}
+.tag.hot{background:var(--yel);color:#16181d}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
+.price{font-weight:700;color:var(--red);white-space:nowrap;font-size:15px}
+.add{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.add.done{background:#16181d}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+.note{font-size:14px;color:var(--mute);margin:0}
+</style>
+<section class="shop band" id="shop"><div class="wrap">
+  <h2>المعروض في المحل</h2>
+  <p class="note">منتجات تجريبية للعرض — بنبدّلها بالمنتجات والصور الحقيقية قبل النشر.</p>
+  <div class="bar" role="group" aria-label="تصنيف المنتجات">
+    <button class="chip" data-c="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-c="phone" aria-pressed="false">تلفونات</button>
+    <button class="chip" data-c="acc" aria-pressed="false">إكسسوارات</button>
+    <button class="chip" data-c="watch" aria-pressed="false">ساعات</button>
+    <button class="chip" data-c="gift" aria-pressed="false">هدايا</button>
+    <input class="search" id="q" type="search" placeholder="ابحث: آيفون، S26، شاحن…" aria-label="بحث">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.sec{background:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.svc div{background:var(--card);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.svc h3{font-size:21px;margin-bottom:6px;color:var(--red)}.svc p{margin:0;color:var(--mute)}
+</style>
+<section class="sec band" id="services"><div class="wrap">
+  <h2>خدماتنا</h2>
+  <div class="svc">
+    <div><h3>بيع التلفونات</h3><p>أحدث أجهزة آيفون 18 وسامسونج جالاكسي S26، أصلية ومع الضمان.</p></div>
+    <div><h3>برمجة التلفونات</h3><p>تعريب، تحديث النظام، نقل البيانات وتثبيت التطبيقات — بسرعة وأمان.</p></div>
+    <div><h3>إكسسوارات وهدايا</h3><p>شواحن، سماعات، جرابات، ساعات ذكية وهدايا مغلّفة لكل المناسبات.</p></div>
+  </div>
+</div></section>
+
+<style>
+.visit{background:#16181d;color:#fff}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.visit h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.visit p{margin:0 0 8px;color:#d3d6dc}
+.map{width:100%;height:auto;border-radius:16px;display:block}
+@media(max-width:700px){.visit .wrap{grid-template-columns:1fr}}
+</style>
+<section class="visit band" id="visit"><div class="wrap">
+  <div>
+    <h2>تعال زورنا</h2>
+    <p><strong style="color:var(--yel)">العنوان:</strong> بورتسودان — جنوب الجامع الكبير.</p>
+    <p><strong style="color:var(--yel)">على الخريطة:</strong> طريق مكة — <span dir="ltr">J689+H3M</span></p>
+    <p><strong style="color:var(--yel)">مواعيد العمل:</strong> السبت – الخميس، 8 صباحاً – 10 مساءً. الجمعة مقفول.</p>
+    <p>اسأل عن أي جهاز قبل ما تجي، ونحجزه ليك.</p>
+    <div class="ctas" style="margin-top:18px"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=19.6164693,37.217687&amp;query_place_id=ChIJl-0inZtU1xUR-owFB35Hq98">افتح الموقع في خرائط قوقل</a><a class="btn w" href="https://wa.me/249912655512">احجز على واتساب</a></div>
+  </div>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=19.6164693,37.217687&amp;query_place_id=ChIJl-0inZtU1xUR-owFB35Hq98" aria-label="افتح موقع المحل في خرائط قوقل"><svg class="map" viewBox="0 0 480 260" role="img" aria-label="رسم توضيحي: المحل جنوب الجامع الكبير">
+    <rect width="480" height="260" fill="#23262d"/>
+    <path d="M0 130H480M240 0V260" stroke="#3a3f49" stroke-width="22"/>
+    <g transform="translate(240 70)"><rect x="-50" y="-30" width="100" height="56" rx="6" fill="#e8e9ec"/><circle cx="0" cy="-30" r="22" fill="#e8e9ec"/><rect x="58" y="-56" width="10" height="82" fill="#e8e9ec"/><text x="0" y="56" text-anchor="middle" font-family="Tajawal" font-size="17" fill="#fff">الجامع الكبير</text></g>
+    <g transform="translate(240 200)"><rect x="-56" y="-26" width="112" height="50" rx="8" fill="#8E1B3A"/><text x="0" y="7" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="18" fill="#fff">سوبر فون</text></g>
+    <path d="M300 92 L300 168" stroke="#FFC72C" stroke-width="4" stroke-dasharray="8 8"/><path d="M290 160 l10 12 l10 -12" fill="none" stroke="#FFC72C" stroke-width="4"/>
+    <text x="316" y="136" font-family="Tajawal" font-size="15" fill="#FFC72C">جنوب</text>
+  </svg></a>
+</div></section>
+
+<style>
+.foot{background:var(--red);color:#fff}
+.foot .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.foot h2{font-size:30px}.foot p{margin:4px 0}.foot a{font-weight:700}
+.small{font-size:14px;opacity:.85;width:100%}
+</style>
+<footer class="foot band" id="contact"><div class="wrap">
+  <div><h2>سوبر فون لخدمات الهاتف</h2><p>بورتسودان — جنوب الجامع الكبير</p></div>
+  <div><p>اتصل: <span dir="ltr">0912655512</span> · <span dir="ltr">0910089439</span></p><p><a href="https://wa.me/249912655512">واتساب</a> · <a href="https://www.facebook.com/search/top?q=%D8%B3%D9%88%D8%A8%D8%B1%20%D9%81%D9%88%D9%86%20%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81">صفحتنا في فيسبوك</a></p></div>
+  <p class="small">© 2026 سوبر فون. نسخة تجريبية.</p>
+</div></footer>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:#0008}
+.panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(400px,100%);background:var(--bg);display:flex;flex-direction:column;padding:20px;gap:12px;animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.panel h2{font-size:24px}
+.x{background:var(--soft);border:0;border-radius:10px;width:44px;height:44px;font-size:22px;color:var(--ink)}
+.items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.it{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.it .n{flex:1}.it small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.field{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Tajawal,sans-serif;background:var(--card);color:var(--ink)}
+.send{background:#1f9d55;color:#fff;text-align:center}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+</style>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="shade" id="shade"></div>
+  <div class="panel">
+    <header><h2 id="ct">سلة الطلب</h2><button class="x" id="close" aria-label="إغلاق">×</button></header>
+    <div class="items" id="items"></div>
+    <input class="field" id="cname" placeholder="اسمك (اختياري)" autocomplete="name">
+    <a class="btn send" id="send" href="#" aria-disabled="true">أرسل الطلب على واتساب</a>
+    <p class="note">بيفتح واتساب برسالة جاهزة لرقم المحل 0912655512 — راجعها وأرسلها.</p>
+  </div>
+</div>
+
+<script>
+{
+const icons={
+ phone:c=>`<svg viewBox="0 0 80 140"><rect x="4" y="2" width="72" height="136" rx="14" fill="#16181d"/><rect x="9" y="9" width="62" height="122" rx="9" fill="${c}"/><rect x="31" y="12" width="18" height="5" rx="2.5" fill="#16181d"/></svg>`,
+ acc:c=>`<svg viewBox="0 0 120 120"><rect x="20" y="40" width="80" height="50" rx="12" fill="${c}"/><rect x="44" y="20" width="32" height="24" rx="6" fill="#16181d"/><path d="M60 90v22" stroke="#16181d" stroke-width="8" stroke-linecap="round"/></svg>`,
+ ear:c=>`<svg viewBox="0 0 120 120"><rect x="10" y="36" width="100" height="60" rx="30" fill="${c}"/><ellipse cx="42" cy="64" rx="16" ry="20" fill="#fff" opacity=".8"/><ellipse cx="78" cy="64" rx="16" ry="20" fill="#fff" opacity=".8"/></svg>`,
+ watch:c=>`<svg viewBox="0 0 100 140"><rect x="34" y="2" width="32" height="136" rx="8" fill="#16181d"/><rect x="14" y="32" width="72" height="76" rx="20" fill="#16181d"/><rect x="21" y="39" width="58" height="62" rx="14" fill="${c}"/></svg>`,
+ gift:c=>`<svg viewBox="0 0 120 120"><rect x="16" y="46" width="88" height="64" rx="8" fill="${c}"/><rect x="10" y="34" width="100" height="18" rx="5" fill="${c}"/><rect x="54" y="34" width="12" height="76" fill="#8E1B3A"/><path d="M60 34c-20-26-38-6-20 0M60 34c20-26 38-6 20 0" fill="none" stroke="#8E1B3A" stroke-width="7"/></svg>`
+};
+const P=[
+ {id:1,c:'phone',i:'phone',col:'#1D3FA8',n:'آيفون 18 برو ماكس',s:'256 · 512 جيجا · 1 تيرا',t:'وصل جديد'},
+ {id:2,c:'phone',i:'phone',col:'#7cc6ff',n:'آيفون 18 برو',s:'256 · 512 جيجا',t:'وصل جديد'},
+ {id:3,c:'phone',i:'phone',col:'#4b5160',n:'سامسونج جالاكسي S26 ألترا',s:'256 · 512 جيجا · قلم S Pen',t:'الأكثر طلباً'},
+ {id:4,c:'phone',i:'phone',col:'#b78cff',n:'سامسونج جالاكسي S26+',s:'256 · 512 جيجا',t:''},
+ {id:5,c:'phone',i:'phone',col:'#3ccf91',n:'سامسونج جالاكسي S26',s:'256 جيجا',t:''},
+ {id:7,c:'acc',i:'acc',col:'#ffffff',n:'شاحن سريع 25 واط',s:'مع كيبل تايب-سي',t:''},
+ {id:8,c:'acc',i:'ear',col:'#e8e9ec',n:'سماعات بلوتوث',s:'علبة شحن · بطارية طويلة',t:'الأكثر طلباً'},
+ {id:9,c:'acc',i:'acc',col:'#FFC72C',n:'باور بانك 20000',s:'منفذين شحن',t:''},
+ {id:10,c:'acc',i:'phone',col:'#8E1B3A',n:'جرابات وحماية شاشة',s:'لأغلب الموديلات',t:''},
+ {id:11,c:'watch',i:'watch',col:'#FFC72C',n:'ساعة ذكية رياضية',s:'قياس النبض · إشعارات',t:'وصل جديد'},
+ {id:12,c:'watch',i:'watch',col:'#7cc6ff',n:'ساعة ذكية للأطفال',s:'مكالمات · تتبع الموقع',t:''},
+ {id:13,c:'gift',i:'gift',col:'#FFC72C',n:'بوكس هدية إكسسوارات',s:'سماعة + شاحن + جراب',t:''},
+ {id:14,c:'gift',i:'gift',col:'#7cc6ff',n:'تغليف هدايا',s:'لأي منتج تشتريه',t:''}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cart=new Map();let cat='all',q='';
+const grid=document.getElementById('grid');
+function render(){
+ const k=q.trim();
+ const list=P.filter(p=>(cat==='all'||p.c===cat)&&(!k||(p.n+' '+p.s).includes(k)));
+ grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${icons[p.i](p.col)}</div><div class="body">${p.t?`<span class="tag hot">${esc(p.t)}</span>`:''}<h3>${esc(p.n)}</h3><div class="sub">${esc(p.s)}</div><div class="row"><span class="price">السعر عند الطلب</span><button class="add${cart.has(p.id)?' done':''}" data-id="${p.id}">${cart.has(p.id)?'في السلة ✓':'أضف للطلب'}</button></div></div></article>`).join(''):'<div class="empty">ما لقينا منتج بالاسم ده — جرّب كلمة تانية أو راسلنا نسأل ليك.</div>';
+}
+function sync(){
+ let n=0;cart.forEach(v=>n+=v);document.getElementById('count').textContent=n;
+ const items=document.getElementById('items');
+ items.innerHTML=cart.size?[...cart].map(([id,v])=>{const p=P.find(x=>x.id===id);return `<div class="it"><div class="n">${esc(p.n)}<small>${esc(p.s)}</small></div><div class="qty"><button data-d="-1" data-id="${id}" aria-label="أقل">−</button><span>${v}</span><button data-d="1" data-id="${id}" aria-label="أكثر">+</button></div></div>`}).join(''):'<p class="note">السلة فاضية. اختار منتجات من المعروض.</p>';
+ const send=document.getElementById('send');
+ if(cart.size){
+  const name=document.getElementById('cname').value.trim();
+  const lines=[...cart].map(([id,v])=>{const p=P.find(x=>x.id===id);return `- ${p.n} (${p.s}) × ${v}`});
+  const msg=`السلام عليكم، سوبر فون.\nداير أطلب:\n${lines.join('\n')}\nأرجو تأكيد السعر والتوفر.${name?`\nالاسم: ${name}`:''}`;
+  send.href='https://wa.me/249912655512?text='+encodeURIComponent(msg);send.setAttribute('aria-disabled','false');
+ }else{send.href='#';send.setAttribute('aria-disabled','true')}
+ render();
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=+b.dataset.id;cart.set(id,(cart.get(id)||0)+1);sync()});
+document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=+b.dataset.id,v=(cart.get(id)||0)+(+b.dataset.d);v>0?cart.set(id,v):cart.delete(id);sync()});
+document.getElementById('cname').addEventListener('input',sync);
+const dr=document.getElementById('drawer');
+const open=()=>{dr.classList.add('open');document.getElementById('close').focus()};
+const close=()=>{dr.classList.remove('open');document.getElementById('openCart').focus()};
+document.getElementById('openCart').addEventListener('click',open);
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('shade').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))close()});
+sync();
+}
+</script>
+</body>
+</html>
