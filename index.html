@@ -27,7 +27,9 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<style>/* سلة الطلب مخفية: لإرجاعها امسح class="no-cart" من body */
+.no-cart .cartbtn,.no-cart .drawer,.no-cart button.add{display:none!important}</style>
+<body class="no-cart">
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 2px 0 var(--red2)}
