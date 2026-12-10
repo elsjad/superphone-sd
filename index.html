@@ -36,14 +36,14 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .logo b{background:#fff;color:var(--red);border-radius:10px;padding:2px 10px}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
 .nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700}.nav a:hover{background:var(--red2)}
-.cartbtn{background:var(--yel);color:#16181d;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.cartbtn[hidden]{display:none}.cartbtn{background:var(--yel);color:#16181d;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
 .cartbtn span{background:#16181d;color:#fff;border-radius:99px;padding:0 8px;margin-inline-start:6px;font-size:14px}
 @media(max-width:600px){.nav{order:3;width:100%;justify-content:space-between}.nav a{padding:8px 6px;font-size:15px}.cartbtn{margin-inline-start:auto}}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home"><b>سوبر</b> فون</a>
   <nav class="nav"><a href="#shop">المنتجات</a><a href="#services">خدماتنا</a><a href="#visit">موقعنا</a><a href="#contact">اتصل بنا</a></nav>
-  <button class="cartbtn" id="openCart" aria-label="سلة الطلب">سلة الطلب<span id="count">0</span></button>
+  <button class="cartbtn" id="openCart" aria-label="سلة الطلب" hidden>سلة الطلب<span id="count">0</span></button>
 </div></header>
 
 <style>
@@ -276,12 +276,12 @@ function sync(){
 }
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
-grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=+b.dataset.id;cart.set(id,(cart.get(id)||0)+1);sync()});
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=+b.dataset.id;cart.set(id,(cart.get(id)||0)+1);sync();open()});
 document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=+b.dataset.id,v=(cart.get(id)||0)+(+b.dataset.d);v>0?cart.set(id,v):cart.delete(id);sync()});
 document.getElementById('cname').addEventListener('input',sync);
 const dr=document.getElementById('drawer');
 const open=()=>{dr.classList.add('open');document.getElementById('close').focus()};
-const close=()=>{dr.classList.remove('open');document.getElementById('openCart').focus()};
+const close=()=>{dr.classList.remove('open')};
 document.getElementById('openCart').addEventListener('click',open);
 document.getElementById('close').addEventListener('click',close);
 document.getElementById('shade').addEventListener('click',close);
